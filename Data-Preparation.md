@@ -3,8 +3,11 @@
 ## Loading Data 
 
 ## Saving Data
+
+### Example - pRF mapping
 ```Matlab
 VMP = BVQXfile('new:vmp');
+
 VMP.NrOfMaps = 6;
 VMP.XStart = VTC.XStart;
 VMP.XEnd = VTC.XEnd;
@@ -13,11 +16,60 @@ VMP.YEnd = VTC.YEnd;
 VMP.ZStart = VTC.ZStart;
 VMP.ZEnd = VTC.ZEnd;
 VMP.Resolution = VTC.Resolution;
+
 VMP.Map(1).Type = 2;
 VMP.Map(1).LowerThreshold = 0.2;
 VMP.Map(1).UpperThreshold = 0.6;
 VMP.Map(1).Name = 'R';
 VMP.Map(1).RGBLowerThreshPos = [0 0 100];
 VMP.Map(1).RGBUpperThreshPos = [0 0 255];
+VMP.Map(1).ClusterSize = 4;
+VMP.Map(1).DF1 = 302;
+VMP.Map(1).ShowPositiveNegativeFlag = 1;
+VMP.Map(1).UnknownValue = -1;
+VMP.Map(1).VMPData = results.corr_fit;
 
+VMP.Map(2) = VMP.Map(1);
+VMP.Map(2).Type = 1;
+VMP.Map(2).LowerThreshold = 0;
+VMP.Map(2).UpperThreshold = 10;
+VMP.Map(2).Name = 'Best-fit pRF: x, UseThreshMap: R';
+VMP.Map(2).RGBLowerThreshPos = [0 100 0];
+VMP.Map(2).RGBUpperThreshPos = [0 255 0];
+VMP.Map(2).LUTName = '/hsv.olt';
+VMP.Map(2).ClusterSize = 1;
+VMP.Map(2).DF1 = 0;
+VMP.Map(2).ShowPositiveNegativeFlag = 3;
+VMP.Map(2).VMPData = results.mu_x;
+
+VMP.Map(3) = VMP.Map(2);
+VMP.Map(3).Name = 'Best-fit pRF: y, UseThreshMap: R';
+VMP.Map(3).RGBLowerThreshPos = [100 0 0];
+VMP.Map(3).RGBUpperThreshPos = [255 0 0];
+VMP.Map(3).VMPData = results.mu_y;
+
+VMP.Map(4) = VMP.Map(2);
+VMP.Map(4).Name = 'Best-fit pRF: sigma, UseThreshMap: R';
+VMP.Map(4).RGBLowerThreshPos = [100 0 100];
+VMP.Map(4).RGBUpperThreshPos = [255 0 255];
+VMP.Map(4).VMPData = results.sigma;
+
+VMP.Map(5) = VMP.Map(2);
+VMP.Map(5).LowerThreshold = 0.001;
+VMP.Map(5).Name = 'Eccentricity, UseThreshMap: R';
+VMP.Map(5).RGBLowerThreshPos = [0 100 100];
+VMP.Map(5).RGBUpperThreshPos = [0 255 255];
+VMP.Map(5).LUTName = '/eccentricity_v1.olt';
+VMP.Map(5).VMPData = results.eccentricity;
+
+VMP.Map(6) = VMP.Map(2);
+VMP.Map(6).LowerThreshold = 0.001;
+VMP.Map(6).UpperThreshold = 3.1416;
+VMP.Map(6).Name = 'Polar angle, UseThreshMap: R';
+VMP.Map(6).RGBLowerThreshPos = [0 0 100];
+VMP.Map(6).RGBUpperThreshPos = [0 0 255];
+VMP.Map(6).LUTName = '/angle_v1.olt';
+VMP.Map(6).VMPData = results.polar_angle;
+
+VMP.saveas('pRF_mapping.vmp')
 ```
