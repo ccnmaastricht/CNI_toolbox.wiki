@@ -1,3 +1,9 @@
+# Analyze-style data format (NIfTI)
+
+## Loading Data
+
+## Saving Results
+
 # BrainVoyager Data Format (VTC)
 Handling BrainVoyager data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
 
@@ -5,7 +11,7 @@ Handling BrainVoyager data in Matlab requires [NeuroElf](http://neuroelf.net/). 
 
 ### Example
 
-## Saving Data
+## Saving Results
 
 ### Example
 Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
