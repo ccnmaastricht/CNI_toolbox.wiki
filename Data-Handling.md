@@ -1,4 +1,5 @@
 # BrainVoyager Data Format (VTC)
+Handling BrainVoyager data in Matlab requires [NeuroElf](http://neuroelf.net/).
 
 ## Loading Data 
 
