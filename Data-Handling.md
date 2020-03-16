@@ -13,6 +13,8 @@ Handling BrainVoyager data in Matlab requires [NeuroElf](http://neuroelf.net/). 
 
 ## Saving Results
 
+Results can be save to a native resolution volume map (NR-VMP) file. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/353-users-guide-2-3-the-format-of-nr-vmp-files) in the official BrainVoyager User's guide.
+
 ### Example
 Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
 
