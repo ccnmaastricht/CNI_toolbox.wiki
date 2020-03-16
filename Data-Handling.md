@@ -2,9 +2,13 @@
 
 ## Loading Data 
 
+### Example
+
 ## Saving Data
 
-### Example - pRF mapping
+### Example
+Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
+
 ```Matlab
 VMP = BVQXfile('new:vmp');
 
