@@ -5,7 +5,7 @@
 ## Saving Results
 
 # BrainVoyager Data Format (VTC)
-Handling BrainVoyager data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
+Handling [BrainVoyager](https://www.brainvoyager.com/) data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
 
 ## Loading Data 
 
