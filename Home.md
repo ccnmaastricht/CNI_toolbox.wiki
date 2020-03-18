@@ -1,6 +1,6 @@
 # Table of Contents
-* [Data Handling]()
-  * [Analyze-style data format (NIfTI)]()
+* [Data Handling](https://github.com/ccnmaastricht/CNI_toolbox/wiki/Data-Handling)
+  * [Analyze-style data format (NIfTI)](https://github.com/ccnmaastricht/CNI_toolbox/wiki/Data-Handling#analyze-style-data-format-nifti)
   * [BrainVoyager data format (VTC)](https://github.com/ccnmaastricht/CNI_toolbox/wiki/Data-Handling#brainvoyager-data-format-vtc)
 * [Phase Encoding Analysis]()
 * [Population Receptive Field Mapping]()
