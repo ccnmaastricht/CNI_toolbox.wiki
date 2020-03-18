@@ -8,15 +8,22 @@
 Handling [BrainVoyager](https://www.brainvoyager.com/) data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
 
 ## Loading Data 
+BrainVoyager stores functional data in the space of a 3D anatomical data set in the VTC file format. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/348-users-guide-2-3-the-format-of-vtc-files) in the official BrainVoyager User's guide.
 
-### Example
+This data can be loaded into Matab using NeuroElf's `xff` function.
+
+Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
+
+```Matlab
 
 ## Saving Results
 
-Results can be save to a native resolution volume map (NR-VMP) file. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/353-users-guide-2-3-the-format-of-nr-vmp-files) in the official BrainVoyager User's guide.
+Results can be saved to a native resolution volume map (NR-VMP) file. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/353-users-guide-2-3-the-format-of-nr-vmp-files) in the official BrainVoyager User's guide.
 
-### Example
-Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
+A new, empty, VMP file can be created using NeuroElf's `BVQXfile` function: `VMP = BVQXfile('new:vmp');`
+Subsequently, the header information needs to be supplied such as the number of maps that need to be stored, how the dimensions of the maps relate that of the corresponding anatomy (VMR). Finally, the maps need to be filed with results obtained from one (or several) of the CNI tools.
+
+Below is an example on how to save pRF mapping results to a VMP file.
 
 ```Matlab
 VMP = BVQXfile('new:vmp');
