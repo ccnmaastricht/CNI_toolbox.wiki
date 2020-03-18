@@ -2,6 +2,8 @@
 
 ## Loading Data
 
+## Preparing Data
+
 ## Saving Results
 
 # BrainVoyager Data Format (VTC)
@@ -13,6 +15,8 @@ BrainVoyager stores functional data in the space of a 3D anatomical data set in 
 This data can be loaded into Matab using NeuroElf's `xff` function.
 
 Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
+
+## Preparing Data
 
 ## Saving Results
 
@@ -28,6 +32,7 @@ Below is an example on how to save pRF mapping results to a VMP file.
 VMP = BVQXfile('new:vmp');
 
 % provide general information
+% some information can be taken from VTC files
 VMP.NrOfMaps = 6;
 VMP.XStart = VTC.XStart;
 VMP.XEnd = VTC.XEnd;
