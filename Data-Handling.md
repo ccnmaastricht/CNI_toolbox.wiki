@@ -24,8 +24,10 @@ Subsequently, the header information needs to be supplied such as the number of 
 Below is an example on how to save pRF mapping results to a VMP file.
 
 ```Matlab
+% create VMP fie
 VMP = BVQXfile('new:vmp');
 
+% provide general information
 VMP.NrOfMaps = 6;
 VMP.XStart = VTC.XStart;
 VMP.XEnd = VTC.XEnd;
@@ -35,6 +37,7 @@ VMP.ZStart = VTC.ZStart;
 VMP.ZEnd = VTC.ZEnd;
 VMP.Resolution = VTC.Resolution;
 
+% provide map specific information (1st map)
 VMP.Map(1).Type = 2;
 VMP.Map(1).LowerThreshold = 0.2;
 VMP.Map(1).UpperThreshold = 0.6;
@@ -45,9 +48,10 @@ VMP.Map(1).ClusterSize = 4;
 VMP.Map(1).DF1 = 302;
 VMP.Map(1).ShowPositiveNegativeFlag = 1;
 VMP.Map(1).UnknownValue = -1;
-VMP.Map(1).VMPData = results.corr_fit;
 
-VMP.Map(2) = VMP.Map(1);
+% provide map specific information (2nd map)
+% some information can be taken from previous maps 
+VMP.Map(2) = VMP.Map(1);           
 VMP.Map(2).Type = 1;
 VMP.Map(2).LowerThreshold = 0;
 VMP.Map(2).UpperThreshold = 10;
@@ -58,36 +62,48 @@ VMP.Map(2).LUTName = '/hsv.olt';
 VMP.Map(2).ClusterSize = 1;
 VMP.Map(2).DF1 = 0;
 VMP.Map(2).ShowPositiveNegativeFlag = 3;
-VMP.Map(2).VMPData = results.mu_x;
 
-VMP.Map(3) = VMP.Map(2);
+% provide map specific information (3rd map)
+% some information can be taken from previous maps 
+VMP.Map(3) = VMP.Map(2);     
 VMP.Map(3).Name = 'Best-fit pRF: y, UseThreshMap: R';
 VMP.Map(3).RGBLowerThreshPos = [100 0 0];
 VMP.Map(3).RGBUpperThreshPos = [255 0 0];
-VMP.Map(3).VMPData = results.mu_y;
 
-VMP.Map(4) = VMP.Map(2);
+% provide map specific information (4th map)
+% some information can be taken from previous maps
+VMP.Map(4) = VMP.Map(2);      
 VMP.Map(4).Name = 'Best-fit pRF: sigma, UseThreshMap: R';
 VMP.Map(4).RGBLowerThreshPos = [100 0 100];
 VMP.Map(4).RGBUpperThreshPos = [255 0 255];
-VMP.Map(4).VMPData = results.sigma;
 
+% provide map specific information (5th map)
+% some information can be taken from previous maps
 VMP.Map(5) = VMP.Map(2);
 VMP.Map(5).LowerThreshold = 0.001;
 VMP.Map(5).Name = 'Eccentricity, UseThreshMap: R';
 VMP.Map(5).RGBLowerThreshPos = [0 100 100];
 VMP.Map(5).RGBUpperThreshPos = [0 255 255];
 VMP.Map(5).LUTName = '/eccentricity_v1.olt';
-VMP.Map(5).VMPData = results.eccentricity;
 
-VMP.Map(6) = VMP.Map(2);
+% provide map specific information (6th map)
+% some information can be taken from previous maps
+VMP.Map(6) = VMP.Map(2); 
 VMP.Map(6).LowerThreshold = 0.001;
 VMP.Map(6).UpperThreshold = 3.1416;
 VMP.Map(6).Name = 'Polar angle, UseThreshMap: R';
 VMP.Map(6).RGBLowerThreshPos = [0 0 100];
 VMP.Map(6).RGBUpperThreshPos = [0 0 255];
 VMP.Map(6).LUTName = '/angle_v1.olt';
+
+% assign results to maps
+VMP.Map(1).VMPData = results.corr_fit;
+VMP.Map(2).VMPData = results.mu_x;
+VMP.Map(3).VMPData = results.mu_y;
+VMP.Map(4).VMPData = results.sigma;
+VMP.Map(5).VMPData = results.eccentricity;
 VMP.Map(6).VMPData = results.polar_angle;
 
+% save VMP
 VMP.saveas('pRF_mapping.vmp')
 ```
