@@ -19,7 +19,7 @@ Below is an example on how to save pRF mapping results to a BrainVoyager volume 
 Results can be saved to a native resolution volume map (NR-VMP) file. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/353-users-guide-2-3-the-format-of-nr-vmp-files) in the official BrainVoyager User's guide.
 
 A new, empty, VMP file can be created using NeuroElf's `BVQXfile` function.
-Subsequently, the header information needs to be supplied such as the number of maps that need to be stored, how the dimensions of the maps relate that of the corresponding anatomy (VMR) etc. Finally, the maps need to be filed with results obtained from one (or several) of the CNI tools.
+Subsequently, the header information needs to be supplied such as the number of maps that need to be stored, how the dimensions of the maps relate to that of the corresponding anatomy (VMR file) etc. Finally, the maps need to be filed with results obtained from one (or several) of the CNI tools.
 
 Below is an example on how to save pRF mapping results to a VMP file.
 
