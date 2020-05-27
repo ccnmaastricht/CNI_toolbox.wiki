@@ -14,9 +14,12 @@ BrainVoyager stores functional data in the space of a 3D anatomical data set in 
 
 This data can be loaded into Matab using NeuroElf's `xff` function.
 
-Below is an example on how to save pRF mapping results to a BrainVoyager volume map (VMP) file.
+Below is an example on how to load a VTC file called `prf_data.vtc` and extract functional data.
 
-## Preparing Data
+```Matlab
+VTC = xff('prf_data.vtc');
+data = VTC.VTCData;
+```
 
 ## Saving Results
 
