@@ -19,7 +19,7 @@ parameters.f_stim = stimulation_frequency;
 pea = PEA(parameters);
 ```
 
-### Data analysis
+### Usage
 The `pea` instance can now be used to analyze data from runs sharing the same basic parameters specified before. For each of such run, a signal delay (in seconds; caused by the sluggishness of the BOLD signal) and a direction of rotation needs to be specified. Note that contracting rings are considered to move *clockwise* while expanding rings are consider to move *counter-clockwise*.
 
  ```Matlab
