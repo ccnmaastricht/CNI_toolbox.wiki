@@ -23,7 +23,7 @@ pea = PEA(parameters);
 The `pea` instance can now be used to analyze data from runs sharing the same basic parameters specified before. For each of such run, a signal delay (in seconds; caused by the sluggishness of the BOLD signal) and a direction of rotation needs to be specified. Note that contracting rings are considered to move *clockwise* while expanding rings are consider to move *counter-clockwise*.
 
  ```Matlab
-pea.set_delay(delay);alue
+pea.set_delay(delay_value);
 pea.set_direction('ccw');
 results = pea.fitting(data);
 ```
@@ -34,8 +34,10 @@ This threshold can be adjusted. Specifically, the `fitting` function takes two o
 * mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
 
 The function returns a structure (`results`) with four fields:
-* phase - 
-* amplitude - 
-* f_statistic - 
-* p_value - 
+* phase - phase of a voxel's signal at stimulation frequency
+* amplitude - amplitude of a voxel's signal at stimulation frequency
+* f_statistic - F statistic per voxel
+* p_value - P value per voxel
+
+These fields retain the volumetric dimensions of the data.
 
