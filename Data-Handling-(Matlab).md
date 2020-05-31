@@ -1,8 +1,7 @@
 # Analyze-style data format (NIfTI)
 
 ## Loading Data
-
-## Preparing Data
+Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function.
 
 ## Saving Results
 
