@@ -10,7 +10,7 @@ The tool needs to be instantiated with a number of parameters:
 * n_slices   - number of rows    (3rd volumetric dimension of 4D data tensor)
  
 ```Python
-from cni_toolbox import PEA
+from cni_tlbx import PEA
 
 n_samples, n_rows, n_cols, n_slices = data.shape
 parameters = {'f_sampling': sampling_frequency,
