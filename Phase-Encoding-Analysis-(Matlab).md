@@ -27,13 +27,15 @@ pea.set_delay(delay);alue
 pea.set_direction('ccw');
 results = pea.fitting(data);
 ```
-The `fitting` function takes two optional arguments:
+During fitting, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
+This threshold can be adjusted. Specifically, the `fitting` function takes two optional arguments:
+
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
 * mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
 
-The `results` structure has four fields:
-* phase
-* amplitude
-* f_statistic
-* p_value
+The function returns a structure (`results`) with four fields:
+* phase - 
+* amplitude - 
+* f_statistic - 
+* p_value - 
 
