@@ -1,1 +1,69 @@
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+In the population receptive field mapping approach to retinotopy, receptive fields are formalized as parametric models (e.g. isotropic Gaussian). The parameters for each voxel are fit such that a BOLD signal predicted from moving a stimulus (according to the stimulation protocol of the retinotopy experiment) across the receptive field (RF) model matches the BOLD observed for that voxel. In the `pRF` tool provided in the CNI toolbox, a grid search is used to find the best parameters for all voxels in an isotropic 2D Gaussian model. After linear encoding of the stimulus using this model, compressive spatial summation may be applied.
+
+### The grid
+The three parameters fit by the tool are the location of the RF (in Cartesian coordinates) and its size. However, the grid does not explore a set of size values. Rather it exploits that RF sizes are linearly related to eccentricity and explores a range of slopes for the size-eccentricity relationship. This effectively allows for exploration of a greater range of receptive field sizes. In terms of RF location, the visual field is split into a circular grid points, whose density decays exponentially with eccentricity. Close to the fovea, the grid is thus denser than in the periphery, thus taking cortical magnification into account. It is, however, also possible with the `pRF` tool to generate a linear grid of RF locations.
+
+### Instantiation
+The tool needs to be instantiated with a number of parameters:
+* f_sampling - sampling frequency of data acquisition (1 / TR)
+* r_stimulus - stimulus width and height (square image)
+* n_samples  - number of samples (functional volumes)
+* n_rows     - number of rows    (1st volumetric dimension of 4D data tensor)
+* n_cols     - number of columns (2nd volumetric dimension of 4D data tensor) 
+* n_slices   - number of rows    (3rd volumetric dimension of 4D data tensor)
+ 
+```Python
+parameters.f_sampling = sampling_frequency;
+parameters.r_stimulus = stimulus_resolution;
+[parameters.n_samples,...
+    parameters.n_rows,...
+    parameters.n_cols,...
+    parameters.n_slices] = size(data);
+prf = pRF(parameters);
+```
+
+### Usage
+Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done by first importing a stimulus and then using the `generate_timecourses` function. 
+
+**Importing a stimulus**
+The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded into Matlab it can be provided to the tool `prf.set_stimulus(stimulus);`
+
+Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the first stimulus image.
+
+**Creating timecourses**
+By default, the `generate_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
+
+Using default parameters, creating predicted BOLD signals boils down to `prf.create_timecourses();`
+
+However, all these parameters can be changed.
+
+```Python
+prf.create_timecourses('num_xy', number_xy,...         # number of points in x and y dimension
+                       'num_slope', number_slopes,...  # number of slopes 
+                       'max_radius', max_radius,...    # maximum radius of stimulated visual field
+                       'min_slope', min_slope,...      # lower bound of slope
+                       'max_slope', max_slope,...      # upper bound of slope
+                       'css_exponent', alpha,...       # exponent for compressive spatial summation
+                       'sampling', 'log',...           # location sampling type ('log' or 'linear')
+```
+**Mapping**
+
+The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data);`
+
+During mapping, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
+This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
+
+* threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
+* mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
+
+The function returns a structure (`results`) with six fields:
+* corr_fit - correlation between observed and best fitting predicted BOLD signal
+* mu_x - x-coordinate of RF
+* mu_y - y-coordinate of RF
+* sigma - RF size
+* eccentricity - eccentricity of RF
+* polar_angle - polar angle of RF
+
+These fields retain the volumetric dimensions of the data.
+
+
