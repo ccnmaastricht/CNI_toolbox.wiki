@@ -13,22 +13,22 @@ The tool needs to be instantiated with a number of parameters:
 * n_slices   - number of rows    (3rd volumetric dimension of 4D data tensor)
  
 ```Python
-parameters.f_sampling = sampling_frequency;
-parameters.r_stimulus = stimulus_resolution;
-[parameters.n_samples,...
-    parameters.n_rows,...
-    parameters.n_cols,...
-    parameters.n_slices] = size(data);
-prf = pRF(parameters);
+n_samples, n_rows, n_cols, n_slices = data.shape
+parameters = {'f_sampling': sampling_frequency,
+        'r_stimulus': stimulus_resolution,
+        'n_samples': n_samples,
+        'n_rows': n_rows,
+        'n_cols': n_cols,
+        'n_slices': n_slices}
 ```
 
 ### Usage
 Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done by first importing a stimulus and then using the `generate_timecourses` function. 
 
 **Importing a stimulus**
-The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded into Matlab it can be provided to the tool `prf.set_stimulus(stimulus);`
+The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded into Matlab it can be provided to the tool `prf.set_stimulus(stimulus)`
 
-Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the first stimulus image.
+Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the folder containing the stimulus images.
 
 **Creating timecourses**
 By default, the `generate_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
@@ -38,17 +38,17 @@ Using default parameters, creating predicted BOLD signals boils down to `prf.cre
 However, all these parameters can be changed.
 
 ```Python
-prf.create_timecourses('num_xy', number_xy,...         # number of points in x and y dimension
-                       'num_slope', number_slopes,...  # number of slopes 
-                       'max_radius', max_radius,...    # maximum radius of stimulated visual field
-                       'min_slope', min_slope,...      # lower bound of slope
-                       'max_slope', max_slope,...      # upper bound of slope
-                       'css_exponent', alpha,...       # exponent for compressive spatial summation
-                       'sampling', 'log',...           # location sampling type ('log' or 'linear')
+prf.create_timecourses(num_xy = number_xy,           # number of points in x and y dimension
+                       num_slope = number_slopes,    # number of slopes 
+                       max_radius = max_radius,      # maximum radius of stimulated visual field
+                       min_slope = min_slope,        # lower bound of slope
+                       max_slope = max_slope,        # upper bound of slope
+                       css_exponent = alpha,         # exponent for compressive spatial summation
+                       sampling = 'log',             # location sampling type ('log' or 'linear')
 ```
 **Mapping**
 
-The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data);`
+The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data)`
 
 During mapping, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
 This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
@@ -56,7 +56,7 @@ This threshold can be adjusted. Specifically, the `mapping` function takes two o
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
 * mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
 
-The function returns a structure (`results`) with six fields:
+The function returns a dictionary (`results`) with six keys:
 * corr_fit - correlation between observed and best fitting predicted BOLD signal
 * mu_x - x-coordinate of RF
 * mu_y - y-coordinate of RF
@@ -64,6 +64,6 @@ The function returns a structure (`results`) with six fields:
 * eccentricity - eccentricity of RF
 * polar_angle - polar angle of RF
 
-These fields retain the volumetric dimensions of the data.
+Values corresponding to each key retain the volumetric dimensions of the data.
 
 
