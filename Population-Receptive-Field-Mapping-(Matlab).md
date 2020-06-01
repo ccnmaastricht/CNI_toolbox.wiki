@@ -23,7 +23,15 @@ prf = pRF(parameters);
 ```
 
 ### Usage
-Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done using the `generate_timecourses` function. By default, this function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
+Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done by first importing a stimulus and then using the `generate_timecourses` function. 
+
+**Importing a stimulus**
+The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded into Matlab it can be provided to the tool `prf.set_stimulus(stimulus);`
+
+Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the first stimulus image.
+
+**Creating timecourses**
+By default, the `generate_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
 
 Using default parameters, creating predicted BOLD signals boils down to `prf.create_timecourses();`
 
@@ -38,25 +46,23 @@ prf.create_timecourses('num_xy', number_xy,...         % number of points in x a
                        'css_exponent', alpha,...       % exponent for compressive spatial summation
                        'sampling', 'log',...           % location sampling type ('log' or 'linear')
 ```
+**Mapping**
 
-The `prf` instance can now be used to map pRF parameters for data from runs sharing the same basic parameters specified before. For each of such run, a signal delay (in seconds; caused by the sluggishness of the BOLD signal) and a direction of rotation needs to be specified. Note that contracting rings are considered to move *clockwise* while expanding rings are consider to move *counter-clockwise*.
-
- ```Matlab
-pea.set_delay(delay_value);
-pea.set_direction('ccw');
-results = pea.fitting(data);
+The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data);`
 ```
-During fitting, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
-This threshold can be adjusted. Specifically, the `fitting` function takes two optional arguments:
+During mapping, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
+This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
 
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
 * mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
 
-The function returns a structure (`results`) with four fields:
-* phase - phase of a voxel's signal at stimulation frequency
-* amplitude - amplitude of a voxel's signal at stimulation frequency
-* f_statistic - F statistic per voxel
-* p_value - P value per voxel
+The function returns a structure (`results`) with six fields:
+* corr_fit - correlation between observed and best fitting predicted BOLD signal
+* mu_x - x-coordinate of RF
+* mu_y - y-coordinate of RF
+* sigma - RF size
+* eccentricity - eccentricity of RF
+* polar_angle - polar angle of RF
 
 These fields retain the volumetric dimensions of the data.
 
