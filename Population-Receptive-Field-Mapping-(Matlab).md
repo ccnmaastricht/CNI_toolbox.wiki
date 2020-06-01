@@ -49,7 +49,7 @@ prf.create_timecourses('num_xy', number_xy,...         % number of points in x a
 **Mapping**
 
 The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data);`
-```
+
 During mapping, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
 This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
 
