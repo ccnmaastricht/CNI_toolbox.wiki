@@ -26,6 +26,7 @@ prf = pRF(parameters);
 Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done using the `generate_timecourses` function. By default, this function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
 
 Using default parameters, creating predicted BOLD signals boils down to `prf.create_timecourses();`
+
 However, all these parameters can be changed.
 
 ```Matlab
