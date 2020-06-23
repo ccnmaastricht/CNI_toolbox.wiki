@@ -25,6 +25,9 @@ hgr = HGR(parameters);
 ```
 
 ### Usage
+**Ridge regression & gradient descent**
+To find the weights for each feature in each voxel, it is possible to use ridge regression or gradient descent. The former can quite simply be carried out by calling the `ridge` function and passing all data and the effective stimulus `hgr.ridge(data, stimulus);`. For gradient descent, the `update` function needs to be called repeatedly for each time point `hgr.update(data(t,:), stimulus(t,:));`. Note that in contrast to the pRF tool, the stimulus needs to have dimensions time-by-pixels rather than pixels-by-time.
 
-*Voxel selection*
-bla
+**Voxel selection**
+The tool has an in-built voxel selection function which performs blocked cross-validation for time-series data. 
+
