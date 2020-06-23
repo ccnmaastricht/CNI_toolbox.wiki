@@ -23,3 +23,8 @@ parameters.eta = learning_rate;
 
 hgr = HGR(parameters);
 ```
+
+### Usage
+
+*Voxel selection*
+bla
