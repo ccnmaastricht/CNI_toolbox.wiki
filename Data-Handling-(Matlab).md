@@ -31,10 +31,10 @@ polar_angle_map.img = results.polar_angle;
 eccentricity_map.img = results.eccentricity;
 
 save_untouch_nii(mu_x_map,'pRF_mu_x.nii');
-save_untouch_nii(mu_y_map,'pRF_mu_x.nii');
-save_untouch_nii(sigma_map,'pRF_mu_x.nii');
-save_untouch_nii(polar_angle_map,'pRF_mu_x.nii');
-save_untouch_nii(eccentricity_map,'pRF_mu_x.nii');
+save_untouch_nii(mu_y_map,'pRF_mu_y.nii');
+save_untouch_nii(sigma_map,'pRF_sigma.nii');
+save_untouch_nii(polar_angle_map,'pRF_polar_angle.nii');
+save_untouch_nii(eccentricity_map,'pRF_eccentricity.nii');
 ```
 
 # BrainVoyager Data Format (VTC)
