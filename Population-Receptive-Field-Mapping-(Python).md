@@ -54,7 +54,7 @@ During mapping, voxels whose mean signal intensity falls below a threshold will 
 This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
 
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
-* mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
+* mask      - a binary mask specifying for which voxels the analysis should be carried out
 
 The function returns a dictionary (`results`) with six keys:
 * corr_fit - correlation between observed and best fitting predicted BOLD signal
