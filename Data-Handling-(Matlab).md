@@ -1,10 +1,41 @@
 # Analyze-style data format (NIfTI)
-
+It is recommended to use [NIFTI tools](https://nl.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) for reading and writing NIfTI files. 
 ## Loading Data
-Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function. Functional NIFTI contain reserve the fourth dimension for time, while this tool requires time to be along the first dimension. Therefore, before using functional data with the present toolbox, they need to be re-arranged: `data = permute(data,[4,1,2,3]);`
+Data can be loaded using the `load_untouch_nii` function. 
+
+Below is an example on how to load a NIFTI file called `prf_data.nii` and extract functional data.
+
+```Matlab
+NIFTI = load_untouch_nii('prf_data.nii'); 
+data = double(NIFTI.img);
+data = permute(data, [4,1,2,4]);
+```
 
 ## Saving Results
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Below is an example on how to save pRF mapping results to NIFTI files.
+
+```matlab
+NIFTI.hdr.dime.dim(1) = 3; 
+NIFTI.hdr.dime.dim(5) = 1;
+
+mu_x_map = NIFTI;
+mu_y_map = NIFTI;
+sigma_map = NIFTI;
+polar_angle_map = NIFTI;
+eccentricity_map = NIFTI;
+
+mu_x_map.img = results.mu_x;
+mu_y_map.img = results.mu_y;
+sigma_map.img = results.sigma;
+polar_angle_map.img = results.polar_angle;
+eccentricity_map.img = results.eccentricity;
+
+save_untouch_nii(mu_x_map,'pRF_mu_x.nii');
+save_untouch_nii(mu_y_map,'pRF_mu_x.nii');
+save_untouch_nii(sigma_map,'pRF_mu_x.nii');
+save_untouch_nii(polar_angle_map,'pRF_mu_x.nii');
+save_untouch_nii(eccentricity_map,'pRF_mu_x.nii');
+```
 
 # BrainVoyager Data Format (VTC)
 Handling [BrainVoyager](https://www.brainvoyager.com/) data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
@@ -22,7 +53,6 @@ data = VTC.VTCData;
 ```
 
 ## Saving Results
-
 Results can be saved to a native resolution volume map (NR-VMP) file. For a detailed overview of the file format please refer to the [corresponding entry](https://support.brainvoyager.com/brainvoyager/automation-development/84-file-formats/353-users-guide-2-3-the-format-of-nr-vmp-files) in the official BrainVoyager User's guide.
 
 A new, empty, VMP file can be created using NeuroElf's `BVQXfile` function.
