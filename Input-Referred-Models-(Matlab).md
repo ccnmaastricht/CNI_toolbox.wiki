@@ -33,11 +33,6 @@ The `mapping` function takes two optional arguments:
 
 The function returns a structure (`results`) with six fields:
 * corr_fit - correlation between observed and best fitting predicted BOLD signal
-* mu_x - x-coordinate of RF
-* mu_y - y-coordinate of RF
-* sigma - RF size
-* eccentricity - eccentricity of RF
-* polar_angle - polar angle of RF
+* P - estimated parameters 
 
-These fields retain the volumetric dimensions of the data.
-```
+These fields retain the volumetric dimensions of the data. Values for different parameters are along the fourth dimension of P.
