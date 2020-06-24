@@ -31,7 +31,7 @@ The `mapping` function takes two optional arguments:
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
 * mask      - a binary mask specifying for which voxels the analysis shouldbe carried out
 
-The function returns a structure (`results`) with six fields:
+The function returns a structure (`results`) with two fields:
 * corr_fit - correlation between observed and best fitting predicted BOLD signal
 * P - estimated parameters 
 
