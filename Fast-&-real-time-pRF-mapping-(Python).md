@@ -17,9 +17,9 @@ parameters{'f_sampling': sampling_frequency,
            'r_stimulus': stimulus_resolution,
            'n_voxels': number_of_voxels,
            'n_features': number_of_features,
-           'n_gaussians' number_of_Gaussians,
+           'n_gaussians': number_of_Gaussians,
            'fwhm': full_width_half_max,
-           'eta' learning_rate}
+           'eta': learning_rate}
 
 hgr = HGR(parameters)
 ```
@@ -47,7 +47,7 @@ RFs = np.reshape(RFs, (stimulus_resolution, stimulus_resolution, number_of_voxel
 The tool has an in-built voxel selection function which performs blocked cross-validation for time-series data. By default, the function splits the data into 4 splits and returns a binary mask selecting those voxels whose average fit over split exceeds the 95th percentile of the fit distribution over all voxels. Alternatively, the function can select a pre-specified number of voxels or use a pre-specified fit threshold for voxel selection.
 
 ```python
-mask, corr_fit = hgr.get_best_voxels(data,stimulus,...
+mask, corr_fit = hgr.get_best_voxels(data,stimulus,
                                        n_splits = number_of_splits,   # number of splits for cross-validation
                                        type = type_of_cutoff          # cutoff type ('percentile', 'number', 'threshold')
                                        cutoff = cutoff_value)         # cutoff value
