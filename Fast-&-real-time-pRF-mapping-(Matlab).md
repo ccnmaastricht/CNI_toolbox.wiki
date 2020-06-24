@@ -10,7 +10,7 @@ The tool needs to be instantiated with a number of parameters:
 - n_features - number of features
 - n_gaussians - number of Gaussian hashed together for each feature
 - fwhm - full width at half maximum of Gaussian
-- eta = learning rate (inverse of ridge regularization parameter)
+- eta - learning rate (inverse of ridge regularization parameter)
 
 ```matlab
 parameters.f_sampling = sampling_frequency;
