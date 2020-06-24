@@ -1,9 +1,10 @@
 # Analyze-style data format (NIfTI)
 
 ## Loading Data
-Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function. Functional NIFTI contain reserve the fourth dimension for time, while this tool requires time to be along the first dimension. Therefore, before using functional data with the present toolbox, they need to be re-arranged `data = permute(data,[4,1,2,3]);`.
+Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function. Functional NIFTI contain reserve the fourth dimension for time, while this tool requires time to be along the first dimension. Therefore, before using functional data with the present toolbox, they need to be re-arranged `data = permute(data,[4,1,2,3]);`
 
 ## Saving Results
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 # BrainVoyager Data Format (VTC)
 Handling [BrainVoyager](https://www.brainvoyager.com/) data in Matlab requires [NeuroElf](http://neuroelf.net/). Please refer to the official NeuroElf [wiki](http://neuroelf.net/wiki/doku.php) for [installation instructions](http://neuroelf.net/wiki/doku.php?id=neuroelf_installation).
