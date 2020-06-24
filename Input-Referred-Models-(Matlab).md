@@ -24,6 +24,7 @@ The tool works in three steps. First a stimulus needs to be passed to the functi
 irm.set_stimulus(stimulus);
 irm.create_timecourse(f,xdata);
 results = irm.mapping(data);
+```
 
 The `mapping` function takes two optional arguments:
 
