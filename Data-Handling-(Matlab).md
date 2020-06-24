@@ -1,7 +1,7 @@
 # Analyze-style data format (NIfTI)
 
 ## Loading Data
-Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function.
+Reading in NIfTI files in Matlab can simply be done using the built-in `nifitread` function. Functional NIFTI contain reserve the fourth dimension for time, while this tool requires time to be along the first dimension. Therefore, before using functional data with the present toolbox, they need to be re-arranged `data = permute(data,[4,1,2,3]);`.
 
 ## Saving Results
 
