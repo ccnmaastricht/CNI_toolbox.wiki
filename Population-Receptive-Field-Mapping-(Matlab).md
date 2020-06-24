@@ -31,7 +31,7 @@ The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimul
 Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the first stimulus image.
 
 **Creating timecourses**
-By default, the `generate_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
+By default, the `create_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
 
 Using default parameters, creating predicted BOLD signals boils down to `prf.create_timecourses();`
 
@@ -58,12 +58,6 @@ This threshold can be adjusted. Specifically, the `mapping` function takes two o
 
 The function returns a structure (`results`) with six fields:
 * corr_fit - correlation between observed and best fitting predicted BOLD signal
-* mu_x - x-coordinate of RF
-* mu_y - y-coordinate of RF
-* sigma - RF size
-* eccentricity - eccentricity of RF
-* polar_angle - polar angle of RF
+* P - estimated parameters 
 
-These fields retain the volumetric dimensions of the data.
-
-
+These fields retain the volumetric dimensions of the data. Values for different parameters are along the fourth dimension of P.
