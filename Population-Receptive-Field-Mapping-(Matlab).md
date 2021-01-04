@@ -11,7 +11,7 @@ The tool needs to be instantiated with a number of parameters:
 * n_samples  - number of samples (functional volumes)
 * n_rows     - number of rows    (1st volumetric dimension of 4D data tensor)
 * n_cols     - number of columns (2nd volumetric dimension of 4D data tensor) 
-* n_slices   - number of rows    (3rd volumetric dimension of 4D data tensor)
+* n_slices   - number of slices  (3rd volumetric dimension of 4D data tensor)
  
 ```Matlab
 parameters.f_sampling = sampling_frequency;
