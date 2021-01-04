@@ -6,7 +6,8 @@ The three parameters fit by the tool are the location of the RF (in Cartesian co
 ### Instantiation
 The tool needs to be instantiated with a number of parameters:
 * f_sampling - sampling frequency of data acquisition (1 / TR)
-* r_stimulus - stimulus width and height (square image)
+* h_stimulus - stimulus height
+* w_stimulus - stimulus width
 * n_samples  - number of samples (functional volumes)
 * n_rows     - number of rows    (1st volumetric dimension of 4D data tensor)
 * n_cols     - number of columns (2nd volumetric dimension of 4D data tensor) 
@@ -14,7 +15,8 @@ The tool needs to be instantiated with a number of parameters:
  
 ```Matlab
 parameters.f_sampling = sampling_frequency;
-parameters.r_stimulus = stimulus_resolution;
+parameters.h_stimulus = stimulus_height;
+parameters.w_stimulus = stimulus_width;
 [parameters.n_samples,...
     parameters.n_rows,...
     parameters.n_cols,...
@@ -33,7 +35,7 @@ Alternatively, the tool can create such a tensor from stimulus images (.png) fil
 **Creating timecourses**
 By default, the `create_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
 
-Using default parameters, creating predicted BOLD signals boils down to `prf.create_timecourses();`
+Using default parameters, creating predicted BOLD signals boils down to executing `prf.create_timecourses();`
 
 However, all these parameters can be changed.
 
