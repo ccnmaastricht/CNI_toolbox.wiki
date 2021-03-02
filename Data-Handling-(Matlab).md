@@ -5,7 +5,7 @@ Data can be loaded using the `load_untouch_nii` function.
 Below is an example on how to load a NIFTI file called `prf_data.nii` and extract functional data.
 
 ```Matlab
-NIFTI = load_untouch_nii('prf_data.nii'); 
+NIFTI = load_nii('prf_data.nii'); 
 data = double(NIFTI.img);
 data = permute(data, [4,1,2,4]);
 ```
@@ -30,11 +30,11 @@ sigma_map.img = results.sigma;
 polar_angle_map.img = results.polar_angle;
 eccentricity_map.img = results.eccentricity;
 
-save_untouch_nii(mu_x_map,'pRF_mu_x.nii');
-save_untouch_nii(mu_y_map,'pRF_mu_y.nii');
-save_untouch_nii(sigma_map,'pRF_sigma.nii');
-save_untouch_nii(polar_angle_map,'pRF_polar_angle.nii');
-save_untouch_nii(eccentricity_map,'pRF_eccentricity.nii');
+save_nii(mu_x_map,'pRF_mu_x.nii');
+save_nii(mu_y_map,'pRF_mu_y.nii');
+save_nii(sigma_map,'pRF_sigma.nii');
+save_nii(polar_angle_map,'pRF_polar_angle.nii');
+save_nii(eccentricity_map,'pRF_eccentricity.nii');
 ```
 
 # BrainVoyager Data Format (VTC)
