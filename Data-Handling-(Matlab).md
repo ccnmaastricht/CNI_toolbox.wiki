@@ -1,7 +1,7 @@
 # Analyze-style data format (NIfTI)
 It is recommended to use [NIFTI tools](https://nl.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) for reading and writing NIfTI files. 
 ## Loading Data
-Data can be loaded using the `load_untouch_nii` function. 
+Data can be loaded using the `load_nii` function. 
 Below is an example on how to load a NIFTI file called `prf_data.nii` and extract functional data.
 
 ```Matlab
@@ -11,7 +11,7 @@ data = permute(data, [4,1,2,4]);
 ```
 
 ## Saving Results
-Data can be saved using the `save_untouch_nii` function. 
+Data can be saved using the `save_nii` function. 
 Below is an example on how to save pRF mapping results to NIFTI files.
 
 ```matlab
