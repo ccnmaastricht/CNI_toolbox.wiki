@@ -28,9 +28,9 @@ parameters = {'f_sampling': sampling_frequency,
 Before RF parameters can be estimated, it is necessary to generate predicted BOLD signals based on a specific grid. This can be done by first importing a stimulus and then using the `generate_timecourses` function. 
 
 **Importing a stimulus**
-The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded into Matlab it can be provided to the tool `prf.set_stimulus(stimulus)`
+The tool requires a rank 3 stimulus tensor whose rows and columns reflect stimulus resolution and whose slices reflect time. If such a tensor has already been loaded it can be provided to the tool `prf.set_stimulus(stimulus)`
 
-Alternatively, the tool can create such a tensor from stimulus images (.png) files by calling `prf.import_stimulus()` and selecting the folder containing the stimulus images.
+Alternatively, the tool can create such a tensor from stimulus image (.png) files by calling `prf.import_stimulus()` and selecting the folder containing the stimulus images.
 
 **Creating timecourses**
 By default, the `generate_timecourses` function generates a grid of thirty locations in each the x and y dimension as well as 10 slopes. Locations range from -10 to +10 degrees of visual angle (maximum radius of stimulated visual field). Slopes range from 0.1 to 1.2. Compressive spatial summation is not applied by default.
@@ -52,7 +52,7 @@ prf.create_timecourses(num_xy = number_xy,           # number of points in x and
 
 The `prf` instance can now be used to map pRF parameters for data from runs sharing the same parameters and stimulation protocol specified before: `results = prf.mapping(data)`
 
-During mapping, voxels whose mean signal intensity falls below a threshold will be skipped during analysis.
+During mapping, voxels whose mean signal intensity falls below a threshold will be skipped.
 This threshold can be adjusted. Specifically, the `mapping` function takes two optional arguments:
 
 * threshold - a mean signal intensity threshold below which a voxel is skipped (default = 100)
