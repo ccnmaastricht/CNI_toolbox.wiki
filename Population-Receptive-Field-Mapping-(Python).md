@@ -1,7 +1,7 @@
 In the population receptive field mapping approach to retinotopy, receptive fields are formalized as parametric models (e.g. isotropic Gaussian). The parameters for each voxel are fit such that a BOLD signal predicted from moving a stimulus (according to the stimulation protocol of the retinotopy experiment) across the receptive field (RF) model matches the BOLD observed for that voxel. In the `pRF` tool provided in the CNI toolbox, a grid search is used to find the best parameters for all voxels in an isotropic 2D Gaussian model. After linear encoding of the stimulus using this model, compressive spatial summation may be applied.
 
 ### The grid
-The three parameters fit by the tool are the location of the RF (in Cartesian coordinates) and its size. By default, the grid does not explore a  fixed set of size values. Rather it exploits that RF sizes are linearly related to eccentricity and explores a range of slopes for the size-eccentricity relationship. This effectively allows for exploration of a greater range of receptive field sizes. It is, however, also possible to simply explore a fixed set of size values. In terms of RF location, the visual field is split into a circular grid points, whose density decays exponentially with eccentricity. Close to the fovea, the grid is thus denser than in the periphery, thus taking cortical magnification into account. It is, however, also possible with the `pRF` tool to generate a linear grid of RF locations.
+The three parameters fit by the tool are the location of the RF (in Cartesian coordinates) and its size. By default, the grid does not explore a  fixed set of size values. Rather it exploits that RF sizes are linearly related to eccentricity and explores a range of slopes for the size-eccentricity relationship. This effectively allows for exploration of a greater range of receptive field sizes. It is, however, also possible to simply explore a fixed set of size values. In terms of RF location, the visual field is by default split into a circular grid of points, whose density decays exponentially with eccentricity. Close to the fovea, the grid is thus denser than in the periphery, thus taking cortical magnification into account. It is, however, also possible with the `pRF` tool to generate a linear grid of RF locations.
 
 ### Instantiation
 The tool needs to be instantiated with a number of parameters:
@@ -14,7 +14,12 @@ The tool needs to be instantiated with a number of parameters:
 * n_slices   - number of slices  (3rd volumetric dimension of 4D data tensor)
  
 ```Python
-n_samples, n_rows, n_cols, n_slices = data.shape
+if data.ndim==4:
+    n_samples, n_rows, n_cols, n_slices = data.shape
+elif data.ndim==2:
+    n_samples, n_rows = data.shape
+    n_cols, n_slices = 1, 1
+
 parameters = {'f_sampling': sampling_frequency,
         'h_stimulus': stimulus_height,
         'w_stimulus': stimulus_width,
