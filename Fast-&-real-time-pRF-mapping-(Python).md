@@ -13,7 +13,7 @@ The tool needs to be instantiated with a number of parameters:
 - eta - learning rate (inverse of ridge regularization parameter)
 
 ```python
-parameters{'f_sampling': sampling_frequency,
+parameters = {'f_sampling': sampling_frequency,
            'r_stimulus': stimulus_resolution,
            'n_voxels': number_of_voxels,
            'n_features': number_of_features,
